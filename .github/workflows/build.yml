@@ -54,6 +54,12 @@ jobs:
 
       - name: Initialize MSVC Environment
         uses: ilammy/msvc-dev-cmd@v1
+      - name: Debug Skia layout
+        shell: pwsh
+        run: |
+          Get-ChildItem skia | Select-Object Name
+          Get-ChildItem skia\third_party -ErrorAction SilentlyContinue | Select-Object Name
+          Get-ChildItem skia\third_party\externals -ErrorAction SilentlyContinue | Select-Object Name
 
       - name: Run CMake Configuration
         shell: powershell
